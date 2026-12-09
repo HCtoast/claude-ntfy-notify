@@ -1,0 +1,54 @@
+{
+  "name": "ntfy-notify",
+  "version": "0.1.0",
+  "description": "Claude Code 작업이 끝나거나 권한 요청이 뜨면 ntfy 로 폰에 알림을 보낸다. 알림을 누르면 그 대화가 열린다(원격 제어가 켜진 세션). Windows 는 PC 토스트도 띄운다.",
+  "author": {
+    "name": "HCtoast"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/HCtoast/claude-ntfy-notify",
+  "homepage": "https://github.com/HCtoast/claude-ntfy-notify",
+  "keywords": [
+    "ntfy",
+    "notification",
+    "hooks",
+    "remote-control"
+  ],
+  "userConfig": {
+    "topic": {
+      "type": "string",
+      "title": "ntfy 토픽",
+      "description": "알림을 받을 ntfy 토픽 이름. 아는 사람은 누구나 구독할 수 있으니 길고 추측하기 어렵게 짓는다. 비워 두면 알림을 보내지 않는다. /ntfy-notify:setup 이 대신 만들어 준다.",
+      "default": ""
+    },
+    "server": {
+      "type": "string",
+      "title": "ntfy 서버",
+      "description": "직접 띄운 ntfy 서버가 있으면 그 주소.",
+      "default": "https://ntfy.sh"
+    },
+    "body_max": {
+      "type": "number",
+      "title": "본문 길이",
+      "description": "알림에 싣는 마지막 답변의 글자 수. 0 이면 답변 내용을 보내지 않는다.",
+      "default": 400
+    },
+    "toast": {
+      "type": "boolean",
+      "title": "PC 토스트 (Windows)",
+      "description": "Windows 에서 이 PC 에도 알림을 띄운다. macOS · Linux 에서는 쓰이지 않는다.",
+      "default": true
+    },
+    "toast_opens": {
+      "type": "string",
+      "title": "토스트 누르면 (Windows)",
+      "description": "desktop 은 Claude Desktop 앱, browser 는 기본 브라우저에서 그 대화를 연다. none 은 열지 않는다.",
+      "default": "desktop",
+      "options": [
+        "desktop",
+        "browser",
+        "none"
+      ]
+    }
+  }
+}

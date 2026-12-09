@@ -1,0 +1,30 @@
+{
+  "description": "작업이 끝났을 때(Stop)와 권한 요청 · 입력 요청이 떴을 때(Notification) ntfy 로 알림을 보낸다. 어떤 호출도 막거나 바꾸지 않는다. 토픽이 비어 있으면 아무것도 보내지 않는다.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/notify.sh\"",
+            "timeout": 30,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|elicitation_dialog",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/notify.sh\"",
+            "timeout": 30,
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

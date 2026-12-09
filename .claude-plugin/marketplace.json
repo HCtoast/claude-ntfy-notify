@@ -1,0 +1,14 @@
+{
+  "name": "claude-ntfy-notify",
+  "description": "Claude Code 알림을 ntfy 로 폰에 보내는 플러그인.",
+  "owner": {
+    "name": "HCtoast"
+  },
+  "plugins": [
+    {
+      "name": "ntfy-notify",
+      "source": "./plugins/ntfy-notify",
+      "description": "Claude Code 작업이 끝나거나 권한 요청이 뜨면 ntfy 로 폰에 알림을 보낸다. 알림을 누르면 그 대화가 열린다(원격 제어가 켜진 세션)."
+    }
+  ]
+}
