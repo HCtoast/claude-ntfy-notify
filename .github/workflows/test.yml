@@ -1,0 +1,39 @@
+name: test
+
+# macOS · Linux 용 훅을 실제 운영체제에서 돌려 본다.
+# 왜 있나: 만든 PC 가 Windows 라 맥을 직접 돌려 볼 수 없다. 맥의 bash 3.2 와 BSD 계열 도구(tail · tr · date)에서
+# 걸리는 것은 여기서만 잡힌다.
+# 시험은 무작위 토픽에 정해진 시험 문구만 보낸다(tests/run.sh). 비밀 값을 쓰지 않는다.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hooks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 도구 확인
+        run: |
+          bash --version | head -1
+          /bin/bash --version | head -1
+          jq --version
+          curl --version | head -1
+      - name: 훅 시험
+        run: bash tests/run.sh
+      # 맥에서 Claude Code 는 훅을 사용자의 셸로 돌리지만, 들머리가 부르는 것은 PATH 의 bash 다.
+      # 러너의 PATH 에는 Homebrew 의 새 bash 가 앞에 있을 수 있어, 맥에 원래 들어 있는 3.2 로도 한 번 더 돌린다.
+      - name: 훅 시험 (맥에 들어 있는 bash 3.2)
+        if: runner.os == 'macOS'
+        run: PATH="/bin:/usr/bin:$PATH" /bin/bash tests/run.sh
