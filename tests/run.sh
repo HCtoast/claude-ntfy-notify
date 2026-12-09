@@ -21,7 +21,9 @@ echo "bash $BASH_VERSION · $(jq --version) · $(uname -s)"
 
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
 mkdir -p "$W/cfg/sessions"
-TOPIC="cc-test-$(LC_ALL=C tr -dc 'a-z0-9' </dev/urandom | head -c 24)"
+# /dev/urandom 을 끝없이 tr 에 흘리지 않는다. GitHub Actions 의 macOS 러너에서는 head 가 끝나도 tr 이 멈추지 않아
+# 이 줄에서 시험이 10분 동안 걸려 있었다(2026-12-09). 읽을 양을 정해 두면 어떤 환경에서도 끝난다.
+TOPIC="cc-test-$(head -c 1024 /dev/urandom | LC_ALL=C tr -dc 'a-z0-9' | head -c 24)"
 LOG="$W/hook.log"; : >"$LOG"
 BRIDGED="11111111-2222-3333-4444-555555555555"
 PLAIN="99999999-0000-0000-0000-000000000000"

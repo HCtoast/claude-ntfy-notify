@@ -23,7 +23,7 @@ claude plugin configure ntfy-notify@claude-ntfy-notify --json
 
 사용자가 쓰던 토픽이 있으면 그것을, 없으면 무작위로 만든다.
 
-- bash: `printf 'claude-%s\n' "$(LC_ALL=C tr -dc 'a-z0-9' </dev/urandom | head -c 24)"`
+- bash: `printf 'claude-%s\n' "$(head -c 1024 /dev/urandom | LC_ALL=C tr -dc 'a-z0-9' | head -c 24)"`
 - PowerShell: `'claude-' + -join (1..24 | ForEach-Object { 'abcdefghijklmnopqrstuvwxyz0123456789'[(Get-Random -Maximum 36)] })`
 
 ```

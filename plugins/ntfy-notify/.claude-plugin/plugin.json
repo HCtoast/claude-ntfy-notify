@@ -1,6 +1,6 @@
 {
   "name": "ntfy-notify",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Claude Code 작업이 끝나거나 권한 요청이 뜨면 ntfy 로 폰에 알림을 보낸다. 알림을 누르면 그 대화가 열린다(원격 제어가 켜진 세션). Windows 는 PC 토스트도 띄운다.",
   "author": {
     "name": "HCtoast"
